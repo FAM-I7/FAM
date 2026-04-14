@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --gray-100: #f5f5f7;
+  --gray-200: #e8e8ed;
+  --gray-500: #6e6e73;
+  --gray-800: #1d1d1f;
+  --accent: #0066cc;
+  --accent-light: #2997ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--gray-800);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--gray-800);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray-800);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-cta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.nav-cta:hover { opacity: 0.7; }
+
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,204,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.1s forwards;
+}
+
+.hero-title {
+  font-size: clamp(52px, 9vw, 96px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.0;
+  color: var(--gray-800);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.25s forwards;
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--accent) 0%, #5ac8fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(17px, 2.5vw, 21px);
+  font-weight: 300;
+  color: var(--gray-500);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.55s forwards;
+}
+
+.btn-primary {
+  padding: 14px 28px;
+  background: var(--accent);
+  color: white;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover { background: #0077ed; transform: scale(1.02); }
+
+.btn-secondary {
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--accent);
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover { background: rgba(0,102,204,0.06); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray-500);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards, bounce 2s 2s infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gray-500), transparent);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.6; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  padding: 100px 24px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--gray-500);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ─── FEATURES ─── */
+.features {
+  background: var(--gray-100);
+}
+
+.features-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.features-header .section-sub {
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 36px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), #5ac8fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.feature-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.feature-desc {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+/* ─── SHOWCASE ─── */
+.showcase {
+  background: var(--gray-800);
+  color: white;
+  text-align: center;
+}
+
+.showcase-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.showcase .section-label { color: #5ac8fa; }
+.showcase .section-title { color: white; margin: 0 auto 16px; }
+.showcase .section-sub { color: rgba(255,255,255,0.55); margin: 0 auto 56px; }
+
+.showcase-visual {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #1c1c2e 0%, #0a1628 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-visual::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,204,0.3) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+/* ─── STATS ─── */
+.stats {
+  background: white;
+}
+
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 48px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--accent), #5ac8fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gray-500);
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  background: var(--gray-100);
+  text-align: center;
+}
+
+.cta-section .section-title { margin: 0 auto 16px; }
+.cta-section .section-sub { margin: 0 auto 40px; }
+
+.cta-box {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--gray-800);
+  color: rgba(255,255,255,0.5);
+  padding: 48px 24px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+}
+
+.footer-brand {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.footer-brand-sub {
+  font-size: 13px;
+  margin-top: 6px;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-links {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.footer-col-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col ul li a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover { color: white; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">FAM</a>
+    <ul class="nav-links">
+      <li><a href="#features">Xususiyatlar</a></li>
+      <li><a href="#showcase">Ko'rish</a></li>
+      <li><a href="#about">Haqimizda</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Boshlash →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Yangi davr boshlanmoqda</p>
+  <h1 class="hero-title">
+    Buning nomi<br><span>FAM.</span>
+  </h1>
+  <p class="hero-sub">
+    Bu yerga o'zingiz haqingizda, mahsulotingiz yoki xizmatingiz haqida bir-ikki jumla yozing. Qisqa, ta'sirchan.
+  </p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary">Hozir boshlash</a>
+    <a href="#features" class="btn-secondary">Ko'proq bilish</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="features-header reveal">
+      <p class="section-label">Nima taklif qilamiz</p>
+      <h2 class="section-title">Har qadamda siz bilan</h2>
+      <p class="section-sub">Bu bo'limga o'z xususiyatlaringizni qo'shing. Har bir kartani o'zingizning mahsulot yoki xizmat afzalliklaringiz bilan to'ldiring.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">✦</div>
+        <h3 class="feature-title">Xususiyat 1</h3>
+        <p class="feature-desc">Bu yerga birinchi asosiy xususiyatingiz haqida qisqa tavsif yozing. Foydalanuvchiga nima beradi?</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">◈</div>
+        <h3 class="feature-title">Xususiyat 2</h3>
+        <p class="feature-desc">Ikkinchi xususiyatingiz. Aniq va tushunarli tilda yozing. Mijozga foydasi nima ekanini ko'rsating.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⬡</div>
+        <h3 class="feature-title">Xususiyat 3</h3>
+        <p class="feature-desc">Uchinchi ustunlik. Bu bo'limni o'z brendingizga mos ravishda moslashtiring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="showcase">
+  <div class="showcase-inner">
+    <p class="section-label reveal">Ko'rgazma</p>
+    <h2 class="section-title reveal">Mahsulot yoki xizmatni ko'rsating</h2>
+    <p class="section-sub reveal">Bu bo'limga rasm, video yoki demo qo'shishingiz mumkin. Hozircha placeholder turибди.</p>
+
+    <div class="showcase-visual reveal">
+      [ Rasm yoki video shu yerga ]
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="about">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-number">0+</div>
+      <div class="stat-label">Mijozlar soni</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-number">0+</div>
+      <div class="stat-label">Tugallangan loyihalar</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-number">0+</div>
+      <div class="stat-label">Yillik tajriba</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-number">%0</div>
+      <div class="stat-label">Mijoz mamnuniyati</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-box">
+    <p class="section-label reveal">Birgalikda ishlaylik</p>
+    <h2 class="section-title reveal">Bugun boshlashga tayyormisiz?</h2>
+    <p class="section-sub reveal">Bu yerga qo'ng'iroqqa chaqiruvchi matn yozing. Nima uchun hozir harakat qilish kerak?</p>
+    <br><br>
+    <div class="hero-actions reveal">
+      <a href="#" class="btn-primary">Bog'lanish</a>
+      <a href="#" class="btn-secondary">Ko'proq o'qish</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">FAM</div>
+        <div class="footer-brand-sub">Tagline yoki qisqa tavsif shu yerga</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">Kompaniya</div>
+          <ul>
+            <li><a href="#">Biz haqimizda</a></li>
+            <li><a href="#">Jamoa</a></li>
+            <li><a href="#">Yangiliklar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Xizmatlar</div>
+          <ul>
+            <li><a href="#">Xizmat 1</a></li>
+            <li><a href="#">Xizmat 2</a></li>
+            <li><a href="#">Xizmat 3</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Aloqa</div>
+          <ul>
+            <li><a href="#">Email</a></li>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FAM. Barcha huquqlar himoyalangan.</span>
+      <span>Maxfiylik siyosati · Shartlar</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Smooth active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+  });
+});
+</script>
+</body>
+</html>
